@@ -93,3 +93,12 @@ Keep Wi-Fi and Firebase account passwords in the ignored local files. For
 local Firebase rules and integration tests, install Java and web dependencies,
 then run `npm ci` and `npm test` from `firebase/`. Those tests use local
 emulators with a demo project.
+
+## Team and contributions
+
+- **Theerapas Apinankul** developed the STM32 firmware, integrated the sensors
+  and local outputs, and implemented the alarm logic and UART telemetry.
+- **Thanat Srijaratkul** developed the ESP32-S3 gateway and set up Firebase
+  telemetry, authentication, and database security rules.
+- **Thanakrit Weeraphatiwat** developed the web dashboard, including the 3D room,
+  flat view, simulator, and live telemetry display.
