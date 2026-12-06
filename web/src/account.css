@@ -1,0 +1,16 @@
+.account, .flat-header > .account { display: grid; grid-template-columns: minmax(0, auto) auto; align-items: center; gap: 8px 16px; min-width: 0; font-size: 13px; color: #a6a194; }
+.account > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account .text-button { white-space: nowrap; }
+.account-error { grid-column: 1 / -1; font-size: 13px; line-height: 1.5; color: #d8aaa0; }
+.sign-in { display: grid; gap: 15px; width: 100%; max-width: 330px; }
+.sign-in label { display: grid; gap: 6px; font-size: 13px; color: #a6a194; }
+.sign-in input { width: 100%; padding: 9px 10px; font-size: 16px; color: #d6d0bf; background: #141415; border: 1px solid #3c3b37; border-radius: 2px; }
+.sign-in button { padding: 10px; font-size: 15px; color: #ded7c4; background: #38352d; border: 1px solid #847a60; border-radius: 2px; }
+.sign-in button:hover:not(:disabled) { background: #454036; }
+.flat-sign-in { margin-bottom: 25px; }
+.flat-sign-in .sign-in { padding: 19px; box-sizing: content-box; max-width: min(330px, calc(100% - 38px)); }
+.flat-header .sim-tag { white-space: nowrap; }
+@media (max-width: 700px) {
+  .flat-header:has(> .account) { flex-wrap: wrap; row-gap: 14px; }
+  .flat-header > .account { width: 100%; grid-template-columns: minmax(0, 1fr) auto; }
+}

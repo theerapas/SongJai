@@ -1,0 +1,42 @@
+# STM32CubeIDE / Eclipse generated workspace and build artifacts
+**/.metadata/
+**/Debug/
+**/Release/
+**/build/
+**/Build/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.su
+# Keep .ioc, .project, .cproject, and required .settings files tracked.
+
+# Arduino temporary compilation output
+*.ino.cpp
+*.ino.elf
+*.ino.hex
+*.ino.bin
+
+# Local credentials; provide sanitized examples when these are introduced
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/secrets.h
+**/secrets.local.h
+**/arduino_secrets.h
+
+# Local caches, scratch output, and OS files
+__pycache__/
+*.pyc
+node_modules/
+web/dist/
+web/coverage/
+web/*.tsbuildinfo
+tmp/
+*.log
+Thumbs.db
+.DS_Store
