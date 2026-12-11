@@ -4,6 +4,7 @@ SongJai is an embedded security prototype that combines mmWave radar and a
 magnetic door sensor. An STM32 decides the alarm state and drives an RGB LED
 and buzzer. An ESP32-S3 relays telemetry to Firebase Realtime Database so a web
 dashboard can show system status, radar targets, and alert history.
+The name SongJai comes from two Thai words: Song (ส่อง), which means 'to look' or 'peek,' and Jai (ใจ), which means 'heart.'
 
 ```text
 LD2450 radar + KY-003 door sensor → STM32 → RGB LED + buzzer
