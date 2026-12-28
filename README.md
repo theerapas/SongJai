@@ -4,12 +4,27 @@ SongJai is an embedded security prototype that combines mmWave radar and a
 magnetic door sensor. An STM32 decides the alarm state and drives an RGB LED
 and buzzer. An ESP32-S3 relays telemetry to Firebase Realtime Database so a web
 dashboard can show system status, radar targets, and alert history.
-The name SongJai comes from two Thai words: Song (ส่อง), which means 'to look' or 'peek,' and Jai (ใจ), which means 'heart.'
 
-```text
-LD2450 radar + KY-003 door sensor → STM32 → RGB LED + buzzer
-                                     └── UART → ESP32-S3 → Firebase → dashboard
+<p align="center">
+  <img src="docs/prototype.jpg" width="30%" alt="Open prototype enclosure showing the wired boards and breadboard">
+  <img src="docs/dashboard.png" width="64%" alt="3D security dashboard with radar targets and the alert history on adjacent monitors">
+</p>
+
+[Watch the project demo](https://youtu.be/jqAOLcbhp9c) · [Run the dashboard locally](#try-the-dashboard)
+
+## How the alarm works
+
+```mermaid
+flowchart LR
+    R[LD2450 radar] --> S[STM32F411]
+    D[KY-003 door sensor] --> S
+    S --> A[RGB LED and buzzer]
+    S -->|UART| E[ESP32-S3]
+    E --> F[Firebase]
+    F --> W[Web dashboard]
 ```
+
+**The alarm works offline.** During bench tests, opening the door still triggered the local alarm while the ESP32-S3 was resetting or the UART cable was disconnected. The dashboard depends on that connection for new readings.
 
 ## Try the dashboard
 
@@ -96,6 +111,8 @@ then run `npm ci` and `npm test` from `firebase/`. Those tests use local
 emulators with a demo project.
 
 ## Team and contributions
+
+The name SongJai comes from two Thai words, Song (ส่อง) meaning “to look” or “to peek” and Jai (ใจ) meaning “heart”.
 
 - **Theerapas Apinankul** developed the STM32 firmware, integrated the sensors
   and local outputs, and implemented the alarm logic and UART telemetry.
